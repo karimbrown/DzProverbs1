@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DzProverbs - أمثال جزائرية</title>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #CD853F;
+            --accent-color: #D2691E;
+            --light-color: #F5F5DC;
+            --dark-color: #3E2723;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'El Messiri', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            direction: rtl;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* رأس الصفحة */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary-color);
+        }
+
+        .language-switcher select {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.3rem;
+            border-radius: 4px;
+            font-family: 'El Messiri', sans-serif;
+        }
+
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%238B4513'/%3E%3Cpath d='M20,20 Q40,10 60,20 T100,20 M20,50 Q40,40 60,50 T100,50 M20,80 Q40,70 60,80 T100,80' stroke='%23CD853F' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-size: 200px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-family: 'El Messiri', sans-serif;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-family: 'El Messiri', sans-serif;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* أقسام المحتوى */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .proverbs-section {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .proverbs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .proverb-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .proverb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .proverb-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+        }
+
+        .proverb-arabic {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .proverb-body {
+            padding: 1.5rem;
+        }
+
+        .translation {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .translation h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .translation p {
+            color: var(--text-color);
+        }
+
+        .cultural-explanation {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        .cultural-explanation h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .region {
+            margin-top: 1rem;
+            font-style: italic;
+            color: var(--accent-color);
+            text-align: left;
+        }
+
+        /* قسم المساهمة */
+        .contribute-section {
+            padding: 4rem 0;
+            background-color: #f5f5f5;
+        }
+
+        .contribute-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'El Messiri', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'El Messiri', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* نافذة تسجيل الدخول */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover {
+            color: var(--text-color);
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        .no-results {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            grid-column: 1 / -1;
+            padding: 2rem;
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .proverbs-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-box input,
+            .search-box button {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>DzProverbs</h1>
+                <p>كنز الأمثال الشعبية الجزائرية</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">الرئيسية</a></li>
+                    <li><a href="#proverbs-list">الأمثال</a></li>
+                    <li><a href="#contribute">المساهمة</a></li>
+                    <li class="language-switcher">
+                        <select id="language-select">
+                            <option value="ar">العربية</option>
+                            <option value="fr">Français</option>
+                            <option value="en">English</option>
+                        </select>
+                    </li>
+                    <li><a href="#" id="login-btn">تسجيل الدخول</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>أمثال جزائرية</h1>
+                <h2>بين الأصالة والترجمة</h2>
+                <p>اكتشف كنز الحكمة الشعبية الجزائرية مترجمة إلى الإنجليزية والفرنسية مع تفسيرها الثقافي</p>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="ابحث عن مثل أو معنى...">
+                    <button id="search-btn">بحث</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قائمة الأمثال -->
+    <section id="proverbs-list" class="proverbs-section">
+        <div class="container">
+            <h2 class="section-title">الأمثال الشعبية</h2>
+            <div class="proverbs-container">
+                <!-- الأمثال تُضاف هنا ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المساهمة -->
+    <section id="contribute" class="contribute-section">
+        <div class="container">
+            <h2 class="section-title">ساهم بإضافة مثل جديد</h2>
+            <form id="proverb-form" class="contribute-form">
+                <div class="form-group">
+                    <label for="arabic-proverb">المثل بالعربية</label>
+                    <input type="text" id="arabic-proverb" required>
+                </div>
+                <div class="form-group">
+                    <label for="english-literal">الترجمة الحرفية بالإنجليزية</label>
+                    <input type="text" id="english-literal" required>
+                </div>
+                <div class="form-group">
+                    <label for="french-literal">الترجمة الحرفية بالفرنسية</label>
+                    <input type="text" id="french-literal" required>
+                </div>
+                <div class="form-group">
+                    <label for="meaning">المعنى المجازي أو التفسير</label>
+                    <textarea id="meaning" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="region">المنطقة التي يُستخدم فيها المثل</label>
+                    <input type="text" id="region" required>
+                </div>
+                <button type="submit" class="submit-btn">إضافة المثل</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>تسجيل الدخول</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="submit-btn">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <p>DzProverbs &copy; 2023 - كنز الأمثال الشعبية الجزائرية</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات الأمثال الأولية
+        let proverbs = [
+            {
+                id: 1,
+                arabic: "اللي ما يعرفش الصقر يشويه",
+                englishLiteral: "He who doesn't know the falcon grills it",
+                frenchLiteral: "Celui qui ne connaît pas le faucon le grille",
+                meaning: "يضرب هذا المثل للشخص الذي لا يقدر قيمة الأشياء النفيسة أو الأشخاص المهمين فيتعامل معهم بتفاهة واستخفاف.",
+                region: "منتشرة في جميع أنحاء الجزائر",
+                culturalExplanation: "يعكس هذا المثل قيمة الصقر في الثقافة الجزائرية كرمز للشرف والقوة، ويحذر من عدم تقدير القيم الحقيقية للأشياء والأشخاص."
+            },
+            {
+                id: 2,
+                arabic: "اللي يخاف من العريان ما يلبسش قميص",
+                englishLiteral: "He who is afraid of the naked shouldn't wear a shirt",
+                frenchLiteral: "Celui qui a peur du nu ne devrait pas porter de chemise",
+                meaning: "إذا كنت تخشى شيئاً فالأفضل أن تتجنب الظروف التي قد تعرضك له.",
+                region: "منتشرة في جميع أنحاء الجزائر",
+                culturalExplanation: "يعبر هذا المثل عن الحكمة الشعبية في تجنب المواقف التي قد تسبب المشاكل، وهو يعكس النظرة الواقعية للحياة في الثقافة الجزائرية."
+            },
+            {
+                id: 3,
+                arabic: "الحركة بركة",
+                englishLiteral: "Movement is a blessing",
+                frenchLiteral: "Le mouvement est une bénédiction",
+                meaning: "النشاط والعمل يجلبان الخير والبركة.",
+                region: "منتشرة في جميع أنحاء الجزائر",
+                culturalExplanation: "يعكس هذا المثل قيمة العمل والنشاط في الثقافة الجزائرية، حيث يُعتقد أن البركة تأتي من الحركة والعمل وليس من الكسل والخمول."
+            },
+            {
+                id: 4,
+                arabic: "اليد الواحدة ما تصفقش",
+                englishLiteral: "One hand cannot clap",
+                frenchLiteral: "Une seule main ne peut pas applaudir",
+                meaning: "التعاون والعمل الجماعي ضروري لتحقيق النجاح.",
+                region: "منتشرة في جميع أنحاء الجزائر",
+                culturalExplanation: "يؤكد هذا المثل على أهمية التضامن والتعاون في المجتمع الجزائري، حيث يعتبر العمل الفردي غير كافٍ لتحقيق الأهداف الكبيرة."
+            },
+            {
+                id: 5,
+                arabic: "الصبر مفتاح الفرج",
+                englishLiteral: "Patience is the key to relief",
+                frenchLiteral: "La patience est la clé du soulagement",
+                meaning: "الصبر يؤدي إلى حل المشاكل وتحقيق الأهداف.",
+                region: "منتشرة في جميع أنحاء الجزائر",
+                culturalExplanation: "يعبر هذا المثل عن قيمة الصبر في الثقافة الجزائرية، حيث يُعتبر فضيلة تؤدي إلى حلول المشاكل وتحقيق النجاح في النهاية."
+            }
+        ];
+
+        // عناصر DOM
+        const proverbsContainer = document.querySelector('.proverbs-container');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const proverbForm = document.getElementById('proverb-form');
+        const loginBtn = document.getElementById('login-btn');
+        const loginModal = document.getElementById('login-modal');
+        const closeModal = document.querySelector('.close');
+        const languageSelect = document.getElementById('language-select');
+
+        // عرض الأمثال
+        function displayProverbs(proverbsToShow = proverbs) {
+            proverbsContainer.innerHTML = '';
+            
+            if (proverbsToShow.length === 0) {
+                proverbsContainer.innerHTML = '<p class="no-results">لم يتم العثور على أمثال تطابق بحثك</p>';
+                return;
+            }
+            
+            proverbsToShow.forEach(proverb => {
+                const proverbCard = document.createElement('div');
+                proverbCard.className = 'proverb-card';
+                proverbCard.innerHTML = `
+                    <div class="proverb-header">
+                        <div class="proverb-arabic">${proverb.arabic}</div>
+                    </div>
+                    <div class="proverb-body">
+                        <div class="translation">
+                            <h4>الترجمة الإنجليزية:</h4>
+                            <p>${proverb.englishLiteral}</p>
+                        </div>
+                        <div class="translation">
+                            <h4>الترجمة الفرنسية:</h4>
+                            <p>${proverb.frenchLiteral}</p>
+                        </div>
+                        <div class="cultural-explanation">
+                            <h4>التفسير الثقافي:</h4>
+                            <p>${proverb.culturalExplanation}</p>
+                        </div>
+                        <div class="region">${proverb.region}</div>
+                    </div>
+                `;
+                proverbsContainer.appendChild(proverbCard);
+            });
+        }
+
+        // البحث في الأمثال
+        function searchProverbs() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                displayProverbs();
+                return;
+            }
+            
+            const filteredProverbs = proverbs.filter(proverb => 
+                proverb.arabic.toLowerCase().includes(searchTerm) ||
+                proverb.englishLiteral.toLowerCase().includes(searchTerm) ||
+                proverb.frenchLiteral.toLowerCase().includes(searchTerm) ||
+                proverb.meaning.toLowerCase().includes(searchTerm) ||
+                proverb.culturalExplanation.toLowerCase().includes(searchTerm)
+            );
+            
+            displayProverbs(filteredProverbs);
+        }
+
+        // إضافة مثل جديد
+        function addProverb(event) {
+            event.preventDefault();
+            
+            const newProverb = {
+                id: proverbs.length + 1,
+                arabic: document.getElementById('arabic-proverb').value,
+                englishLiteral: document.getElementById('english-literal').value,
+                frenchLiteral: document.getElementById('french-literal').value,
+                meaning: document.getElementById('meaning').value,
+                region: document.getElementById('region').value,
+                culturalExplanation: document.getElementById('meaning').value
+            };
+            
+            proverbs.push(newProverb);
+            displayProverbs();
+            proverbForm.reset();
+            
+            alert('تمت إضافة المثل بنجاح!');
+        }
+
+        // تسجيل الدخول (وظيفة تجميلية)
+        function login(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                alert('تم تسجيل الدخول بنجاح!');
+                loginModal.style.display = 'none';
+            } else {
+                alert('يرجى ملء جميع الحقول');
+            }
+        }
+
+        // تغيير اللغة (وظيفة تجميلية)
+        function changeLanguage() {
+            const selectedLanguage = languageSelect.value;
+            alert(`تم تغيير اللغة إلى ${selectedLanguage === 'ar' ? 'العربية' : selectedLanguage === 'fr' ? 'الفرنسية' : 'الإنجليزية'}`);
+        }
+
+        // فتح نافذة تسجيل الدخول
+        function openLoginModal() {
+            loginModal.style.display = 'block';
+        }
+
+        // إغلاق نافذة تسجيل الدخول
+        function closeLoginModal() {
+            loginModal.style.display = 'none';
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        window.onclick = function(event) {
+            if (event.target === loginModal) {
+                closeLoginModal();
+            }
+        }
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', () => {
+            displayProverbs();
+            
+            // إضافة مستمعي الأحداث
+            searchBtn.addEventListener('click', searchProverbs);
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    searchProverbs();
+                }
+            });
+            proverbForm.addEventListener('submit', addProverb);
+            loginBtn.addEventListener('click', openLoginModal);
+            closeModal.addEventListener('click', closeLoginModal);
+            document.getElementById('login-form').addEventListener('submit', login);
+            languageSelect.addEventListener('change', changeLanguage);
+
+            // التنقل السلس
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId !== '#') {
+                        document.querySelector(targetId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
